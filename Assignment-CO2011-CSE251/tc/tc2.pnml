@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="net1" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <page id="page1">
+      <place id="p_off_1"><initialMarking><text>1</text></initialMarking></place>
+      <place id="p_on_1"/>
+      <transition id="t_on_1"/>
+      <transition id="t_off_1"/>
+      <arc id="a1_1" source="p_off_1" target="t_on_1"/>
+      <arc id="a1_2" source="t_on_1" target="p_on_1"/>
+      <arc id="a1_3" source="p_on_1" target="t_off_1"/>
+      <arc id="a1_4" source="t_off_1" target="p_off_1"/>
+
+      <place id="p_off_2"><initialMarking><text>1</text></initialMarking></place>
+      <place id="p_on_2"/>
+      <transition id="t_on_2"/>
+      <transition id="t_off_2"/>
+      <arc id="a2_1" source="p_off_2" target="t_on_2"/>
+      <arc id="a2_2" source="t_on_2" target="p_on_2"/>
+      <arc id="a2_3" source="p_on_2" target="t_off_2"/>
+      <arc id="a2_4" source="t_off_2" target="p_off_2"/>
+
+      <place id="p_off_3"><initialMarking><text>1</text></initialMarking></place><place id="p_on_3"/>
+      <transition id="t_on_3"/><transition id="t_off_3"/>
+      <arc id="a3_1" source="p_off_3" target="t_on_3"/><arc id="a3_2" source="t_on_3" target="p_on_3"/>
+      <arc id="a3_3" source="p_on_3" target="t_off_3"/><arc id="a3_4" source="t_off_3" target="p_off_3"/>
+      
+      <place id="p_off_4"><initialMarking><text>1</text></initialMarking></place><place id="p_on_4"/>
+      <transition id="t_on_4"/><transition id="t_off_4"/>
+      <arc id="a4_1" source="p_off_4" target="t_on_4"/><arc id="a4_2" source="t_on_4" target="p_on_4"/>
+      <arc id="a4_3" source="p_on_4" target="t_off_4"/><arc id="a4_4" source="t_off_4" target="p_off_4"/>
+      
+      <place id="p_off_5"><initialMarking><text>1</text></initialMarking></place><place id="p_on_5"/>
+      <transition id="t_on_5"/><transition id="t_off_5"/>
+      <arc id="a5_1" source="p_off_5" target="t_on_5"/><arc id="a5_2" source="t_on_5" target="p_on_5"/>
+      <arc id="a5_3" source="p_on_5" target="t_off_5"/><arc id="a5_4" source="t_off_5" target="p_off_5"/>
+      
+      <place id="p_off_6"><initialMarking><text>1</text></initialMarking></place><place id="p_on_6"/>
+      <transition id="t_on_6"/><transition id="t_off_6"/>
+      <arc id="a6_1" source="p_off_6" target="t_on_6"/><arc id="a6_2" source="t_on_6" target="p_on_6"/>
+      <arc id="a6_3" source="p_on_6" target="t_off_6"/><arc id="a6_4" source="t_off_6" target="p_off_6"/>
+      
+      <place id="p_off_7"><initialMarking><text>1</text></initialMarking></place><place id="p_on_7"/>
+      <transition id="t_on_7"/><transition id="t_off_7"/>
+      <arc id="a7_1" source="p_off_7" target="t_on_7"/><arc id="a7_2" source="t_on_7" target="p_on_7"/>
+      <arc id="a7_3" source="p_on_7" target="t_off_7"/><arc id="a7_4" source="t_off_7" target="p_off_7"/>
+      
+      <place id="p_off_8"><initialMarking><text>1</text></initialMarking></place><place id="p_on_8"/>
+      <transition id="t_on_8"/><transition id="t_off_8"/>
+      <arc id="a8_1" source="p_off_8" target="t_on_8"/><arc id="a8_2" source="t_on_8" target="p_on_8"/>
+      <arc id="a8_3" source="p_on_8" target="t_off_8"/><arc id="a8_4" source="t_off_8" target="p_off_8"/>
+      
+      <place id="p_off_9"><initialMarking><text>1</text></initialMarking></place><place id="p_on_9"/>
+      <transition id="t_on_9"/><transition id="t_off_9"/>
+      <arc id="a9_1" source="p_off_9" target="t_on_9"/><arc id="a9_2" source="t_on_9" target="p_on_9"/>
+      <arc id="a9_3" source="p_on_9" target="t_off_9"/><arc id="a9_4" source="t_off_9" target="p_off_9"/>
+      
+      <place id="p_off_10"><initialMarking><text>1</text></initialMarking></place><place id="p_on_10"/>
+      <transition id="t_on_10"/><transition id="t_off_10"/>
+      <arc id="a10_1" source="p_off_10" target="t_on_10"/><arc id="a10_2" source="t_on_10" target="p_on_10"/>
+      <arc id="a10_3" source="p_on_10" target="t_off_10"/><arc id="a10_4" source="t_off_10" target="p_off_10"/>
+      
+      <place id="p_off_11"><initialMarking><text>1</text></initialMarking></place><place id="p_on_11"/>
+      <transition id="t_on_11"/><transition id="t_off_11"/>
+      <arc id="a11_1" source="p_off_11" target="t_on_11"/><arc id="a11_2" source="t_on_11" target="p_on_11"/>
+      <arc id="a11_3" source="p_on_11" target="t_off_11"/><arc id="a11_4" source="t_off_11" target="p_off_11"/>
+      
+      <place id="p_off_12"><initialMarking><text>1</text></initialMarking></place><place id="p_on_12"/>
+      <transition id="t_on_12"/><transition id="t_off_12"/>
+      <arc id="a12_1" source="p_off_12" target="t_on_12"/><arc id="a12_2" source="t_on_12" target="p_on_12"/>
+      <arc id="a12_3" source="p_on_12" target="t_off_12"/><arc id="a12_4" source="t_off_12" target="p_off_12"/>
+      
+    </page>
+  </net>
+</pnml>

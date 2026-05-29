@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="mini_counter_6bit" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <page id="page0">
+      
+      <place id="p_clock">
+        <name><text>Clock</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+
+      <place id="p_0_0"><initialMarking><text>1</text></initialMarking></place>
+      <place id="p_0_1"/>
+      <place id="sig_0"/> <transition id="t_0_up"/>
+      <transition id="t_0_down"/>
+      
+      <arc id="a0_1" source="p_clock" target="t_0_up"/> <arc id="a0_2" source="p_0_0" target="t_0_up"/>
+      <arc id="a0_3" source="t_0_up" target="p_0_1"/>   <arc id="a0_4" source="t_0_up" target="p_clock"/>
+      
+      <arc id="a0_5" source="p_clock" target="t_0_down"/> <arc id="a0_6" source="p_0_1" target="t_0_down"/>
+      <arc id="a0_7" source="t_0_down" target="p_0_0"/>   <arc id="a0_8" source="t_0_down" target="sig_0"/>
+
+      <place id="p_1_0"><initialMarking><text>1</text></initialMarking></place>
+      <place id="p_1_1"/>
+      <place id="sig_1"/>
+
+      <transition id="t_1_up"/>
+      <transition id="t_1_down"/>
+
+      <arc id="a1_1" source="sig_0" target="t_1_up"/> <arc id="a1_2" source="p_1_0" target="t_1_up"/>
+      <arc id="a1_3" source="t_1_up" target="p_1_1"/> <arc id="a1_4" source="t_1_up" target="p_clock"/>
+
+      <arc id="a1_5" source="sig_0" target="t_1_down"/> <arc id="a1_6" source="p_1_1" target="t_1_down"/>
+      <arc id="a1_7" source="t_1_down" target="p_1_0"/> <arc id="a1_8" source="t_1_down" target="sig_1"/>
+
+      <place id="p_2_0"><initialMarking><text>1</text></initialMarking></place>
+      <place id="p_2_1"/>
+      <place id="sig_2"/>
+      <transition id="t_2_up"/> <transition id="t_2_down"/>
+
+      <arc id="a2_1" source="sig_1" target="t_2_up"/> <arc id="a2_2" source="p_2_0" target="t_2_up"/>
+      <arc id="a2_3" source="t_2_up" target="p_2_1"/> <arc id="a2_4" source="t_2_up" target="p_clock"/>
+
+      <arc id="a2_5" source="sig_1" target="t_2_down"/> <arc id="a2_6" source="p_2_1" target="t_2_down"/>
+      <arc id="a2_7" source="t_2_down" target="p_2_0"/> <arc id="a2_8" source="t_2_down" target="sig_2"/>
+
+      <place id="p_3_0"><initialMarking><text>1</text></initialMarking></place>
+      <place id="p_3_1"/>
+      <place id="sig_3"/>
+      <transition id="t_3_up"/> <transition id="t_3_down"/>
+
+      <arc id="a3_1" source="sig_2" target="t_3_up"/> <arc id="a3_2" source="p_3_0" target="t_3_up"/>
+      <arc id="a3_3" source="t_3_up" target="p_3_1"/> <arc id="a3_4" source="t_3_up" target="p_clock"/>
+
+      <arc id="a3_5" source="sig_2" target="t_3_down"/> <arc id="a3_6" source="p_3_1" target="t_3_down"/>
+      <arc id="a3_7" source="t_3_down" target="p_3_0"/> <arc id="a3_8" source="t_3_down" target="sig_3"/>
+
+      <place id="p_4_0"><initialMarking><text>1</text></initialMarking></place>
+      <place id="p_4_1"/>
+      <place id="sig_4"/>
+      <transition id="t_4_up"/> <transition id="t_4_down"/>
+
+      <arc id="a4_1" source="sig_3" target="t_4_up"/> <arc id="a4_2" source="p_4_0" target="t_4_up"/>
+      <arc id="a4_3" source="t_4_up" target="p_4_1"/> <arc id="a4_4" source="t_4_up" target="p_clock"/>
+
+      <arc id="a4_5" source="sig_3" target="t_4_down"/> <arc id="a4_6" source="p_4_1" target="t_4_down"/>
+      <arc id="a4_7" source="t_4_down" target="p_4_0"/> <arc id="a4_8" source="t_4_down" target="sig_4"/>
+
+      <place id="p_5_0"><initialMarking><text>1</text></initialMarking></place>
+      <place id="p_5_1"/>
+      <transition id="t_5_up"/>
+
+      <arc id="a5_1" source="sig_4" target="t_5_up"/> 
+      <arc id="a5_2" source="p_5_0" target="t_5_up"/>
+      <arc id="a5_3" source="t_5_up" target="p_5_1"/>
+      
+      </page>
+  </net>
+</pnml>

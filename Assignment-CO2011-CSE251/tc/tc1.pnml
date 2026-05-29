@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<pnml>
+  <net id="readers_writers_priority" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text>Readers-Writers Problem (Reader Priority)</text>
+    </name>
+    <page id="page0">
+
+      <!-- ================== PLACES ================== -->
+      <place id="P_R_Ready"><name><text>R_Ready</text></name><initialMarking><text>1</text></initialMarking></place>
+      <place id="P_W_Ready"><name><text>W_Ready</text></name><initialMarking><text>1</text></initialMarking></place>
+      <place id="P_M"><name><text>Mutex_RC</text></name><initialMarking><text>1</text></initialMarking></place>
+      <place id="P_WL"><name><text>Write_Lock</text></name><initialMarking><text>1</text></initialMarking></place>
+      <place id="P_RC"><name><text>Reader_Count</text></name><initialMarking><text>0</text></initialMarking></place>
+      <place id="P_R_Wait1"><name><text>R_Wait_Entry</text></name><initialMarking><text>0</text></initialMarking></place>
+      <place id="P_R_Wait2"><name><text>R_Wait_Exit</text></name><initialMarking><text>0</text></initialMarking></place>
+      <place id="P_R_Active"><name><text>R_Active</text></name><initialMarking><text>0</text></initialMarking></place>
+      <place id="P_W_Active"><name><text>W_Active</text></name><initialMarking><text>0</text></initialMarking></place>
+
+      <!-- ================== TRANSITIONS ================== -->
+      <transition id="T_R_Req_M"><name><text>R_Acquire_Mutex</text></name></transition>
+      <transition id="T_R_First"><name><text>R_First_In</text></name></transition>
+      <transition id="T_R_Other"><name><text>R_Other_In</text></name></transition>
+      <transition id="T_R_End_CS"><name><text>R_Release_Mutex</text></name></transition>
+      <transition id="T_R_Last"><name><text>R_Last_Out</text></name></transition>
+      <transition id="T_R_NotLast"><name><text>R_NotLast_Out</text></name></transition>
+      <transition id="T_W_Start"><name><text>W_Start_Write</text></name></transition>
+      <transition id="T_W_End"><name><text>W_End_Write</text></name></transition>
+
+      <!-- ================== ARCS ================== -->
+
+      <!-- READER ENTRY FLOW -->
+      <!-- T_R_Req_M: R_Ready + M -->
+      <arc id="A1" source="P_R_Ready" target="T_R_Req_M"/>
+      <arc id="A2" source="P_M" target="T_R_Req_M"/>
+      <arc id="A3" source="T_R_Req_M" target="P_R_Wait1"/>
+      <arc id="A4" source="T_R_Req_M" target="P_R_Ready"/>
+
+      <!-- T_R_First: R_Wait1 + WL (Only when RC=0) -->
+      <arc id="A5" source="P_R_Wait1" target="T_R_First"/>
+      <arc id="A6" source="P_WL" target="T_R_First"/>
+      <arc id="A7" source="T_R_First" target="P_RC"/>
+      <arc id="A8" source="T_R_First" target="P_M"/>
+      <arc id="A9" source="T_R_First" target="P_R_Active"/>
+
+      <!-- T_R_Other: R_Wait1 + RC(>0) -->
+      <arc id="A10" source="P_R_Wait1" target="T_R_Other"/>
+      <arc id="A11" source="P_RC" target="T_R_Other"/>
+      <!-- Outputting two tokens to P_RC simulates RC++ (Arc weights must be 2 if P_RC > 0, but PNML Core implies 1) -->
+      <arc id="A12" source="T_R_Other" target="P_RC"/>
+      <arc id="A13" source="T_R_Other" target="P_RC"/>
+      <arc id="A14" source="T_R_Other" target="P_M"/>
+      <arc id="A15" source="T_R_Other" target="P_R_Active"/>
+
+      <!-- READER EXIT FLOW -->
+      <!-- T_R_End_CS: R_Active + M -->
+      <arc id="A16" source="P_R_Active" target="T_R_End_CS"/>
+      <arc id="A17" source="P_M" target="T_R_End_CS"/>
+      <arc id="A18" source="T_R_End_CS" target="P_R_Wait2"/>
+      <arc id="A19" source="T_R_End_CS" target="P_R_Active"/>
+
+      <!-- T_R_Last: R_Wait2 + RC(1) (Last reader releases WL) -->
+      <arc id="A20" source="P_R_Wait2" target="T_R_Last"/>
+      <arc id="A21" source="P_RC" target="T_R_Last"/>
+      <arc id="A22" source="T_R_Last" target="P_WL"/>
+      <arc id="A23" source="T_R_Last" target="P_M"/>
+
+      <!-- T_R_NotLast: R_Wait2 + RC(>1) (Not last reader decrements RC) -->
+      <arc id="A24" source="P_R_Wait2" target="T_R_NotLast"/>
+      <arc id="A25" source="P_RC" target="T_R_NotLast"/>
+      <arc id="A26" source="P_RC" target="T_R_NotLast"/>
+      <arc id="A27" source="T_R_NotLast" target="P_RC"/>
+      <arc id="A28" source="T_R_NotLast" target="P_M"/>
+
+      <!-- WRITER FLOW (Exclusive Access) -->
+      <!-- T_W_Start: W_Ready + WL -->
+      <arc id="A29" source="P_W_Ready" target="T_W_Start"/>
+      <arc id="A30" source="P_WL" target="T_W_Start"/>
+      <arc id="A31" source="T_W_Start" target="P_W_Active"/>
+      <arc id="A32" source="T_W_Start" target="P_W_Ready"/>
+
+      <!-- T_W_End: W_Active -->
+      <!-- T_W_End: W_Active -->
+      <arc id="A33" source="P_W_Active" target="T_W_End"/>
+      <arc id="A34" source="T_W_End" target="P_WL"/>
+      <arc id="A35" source="T_W_End" target="P_W_Ready"/>
+
+    </page>
+  </net>
+</pnml>
